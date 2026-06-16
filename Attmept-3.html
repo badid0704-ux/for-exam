@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Design: Твой путь к успеху</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            color: #fff;
+            background: #0f0f0f; 
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* ФОНОВОЕ ИЗОБРАЖЕНИЕ В ШАПКЕ */
+        header {
+            min-height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), 
+                        url('https://images.unsplash.com/photo-1558655146-d09347e92766?q=80&w=1964&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        h1 { font-size: clamp(3rem, 8vw, 5rem); margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 2px; font-weight: 900; }
+        .subtitle { font-size: 1.5rem; color: #00cec9; margin: 0 0 40px 0; font-weight: 400; }
+
+        /* КРАТКОЕ ПОЯСНЕНИЕ В ШАПКЕ */
+        .profession-essence {
+            max-width: 750px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: left;
+        }
+        .profession-essence h2 { color: #fff; font-size: 1.3rem; margin: 0 0 15px 0; text-transform: uppercase; letter-spacing: 1px; }
+        .profession-essence p { margin: 0 0 15px 0; color: #ccc; font-size: 1.05rem; }
+        .essence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px; }
+        .essence-item h4 { margin: 0 0 5px 0; color: #00cec9; font-size: 0.95rem; text-transform: uppercase; }
+        .essence-item p { margin: 0; font-size: 0.95rem; color: #aaa; }
+
+        /* СЕКЦИИ С ОТСТУПАМИ */
+        .section-padding { padding: 90px 0; }
+        .section-title { text-align: center; font-size: 2.5rem; margin-bottom: 50px; font-weight: 700; }
+
+        /* СЕТКА ДЛЯ КОРОТКОГО ОПИСАНИЯ */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .about-card {
+            background: rgba(255,255,255,0.03);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: 0.3s ease;
+        }
+        .about-card:hover { border-color: #00cec9; transform: translateY(-5px); }
+        .about-card h3 { color: #00cec9; margin-top: 0; font-size: 1.4rem; }
+
+        /* ДОПОЛНЕНИЕ: ДОРОЖНАЯ КАРТА */
+        .roadmap-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        .roadmap-step {
+            background: #141414;
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid #222;
+            position: relative;
+        }
+        .step-num {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: rgba(108, 92, 231, 0.15);
+        }
+        .roadmap-step h3 { margin: 0 0 10px 0; font-size: 1.25rem; color: #fff; }
+        .roadmap-step p { margin: 0; color: #999; font-size: 0.95rem; }
+
+        /* ЖЕЛЕЗО И ПРОГРАММЫ */
+        .tech-section { background: #141414; padding: 70px 0; }
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+        .tech-box h3 { font-size: 1.6rem; color: #ffffff; margin-bottom: 20px; display: flex; align-items: center; }
+        
+        .specs-list { list-style: none; padding: 0; margin: 0; }
+        .specs-list li { margin-bottom: 12px; font-size: 1.1rem; color: #ccc; position: relative; padding-left: 20px; }
+        .specs-list li::before { content: "•"; color: #6c5ce7; font-weight: bold; position: absolute; left: 0; }
+
+        .tools-flex { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+        .tool-link {
+            display: inline-block;
+            padding: 10px 22px;
+            border-radius: 50px;
+            background: #222;
+            border: 1px solid #444;
+            font-weight: 600;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        .tool-link:hover {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,255,255,0.1);
+        }
+
+        /* СЕКЦИИ ЗАРАБОТКА */
+        .salary-section {
+            background: #1a1a1a;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .salary-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin-top: 40px;
+            gap: 20px;
+        }
+        .salary-grid p { margin: 0 0 5px 0; color: #aaa; font-size: 1.1rem; }
+
+        .price-tag {
+            font-size: 2.8rem;
+            font-weight: 900;
+            display: block;
+            background: linear-gradient(90deg, #00cec9, #6c5ce7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* РЫНОЧНЫЕ ТРЕНДЫ */
+        .market-insights {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+        .insight-item {
+            background: rgba(255,255,255,0.02);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 3px solid #6c5ce7;
+        }
+        .insight-item h5 { margin: 0 0 5px 0; font-size: 1.1rem; color: #fff; }
+        .insight-item p { margin: 0; font-size: 0.95rem; color: #999; }
+
+        /* ДОПОЛНЕНИЕ: FAQ АККОРДЕОН */
+        .faq-container { max-width: 800px; margin: 40px auto 0 auto; text-align: left; }
+        .faq-item {
+            background: #141414;
+            border: 1px solid #222;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s;
+        }
+        .faq-question:hover { background: #1a1a1a; }
+        .faq-question::after { content: "+"; font-size: 1.4rem; color: #00cec9; transition: transform 0.3s; }
+        .faq-item.active .faq-question::after { transform: rotate(45deg); color: #6c5ce7; }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 25px;
+            color: #aaa;
+            font-size: 1rem;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 200px;
+            padding: 0 25px 20px 25px;
+        }
+
+        /* КНОПКИ */
+        .btn {
+            background: #6c5ce7;
+            color: white;
+            padding: 18px 40px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background: #5b4bc4;
+            box-shadow: 0 0 20px rgba(108, 92, 231, 0.4);
+        }
+
+        /* СЕКЦИЯ ЭКСПЕРТОВ (СТРОГО СНИЗУ) */
+        .expert-grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .expert-card {
+            background: #fff;
+            color: #333;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .expert-img-container {
+            width: 100%;
+            height: 380px;
+            overflow: hidden;
+            background: #f0f0f0;
+        }
+
+        .expert-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+        }
+
+        footer { text-align: center; padding: 50px 20px; color: #555; border-top: 1px solid #1a1a1a; }
+        
+        @media (max-width: 600px) {
+            .essence-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 1. ШАПКА -->
+<header>
+    <h1>Web Design</h1>
+    <p class="subtitle">Создавай смыслы. Проектируй будущее. Зарабатывай.</p>
+    
+    <div class="profession-essence">
+        <h2>Кто такой веб-дизайнер?</h2>
+        <p>Это специалист, который переводит язык бизнеса на визуальный язык пользователя. Он создаёт внешний вид и логику работы сайтов, сервисов и мобильных приложений.</p>
+        
+        <div class="essence-grid">
+            <div class="essence-item">
+                <h4>Смысл работы</h4>
+                <p>Сделать цифровой продукт удобным, интуитивным и визуально привлекательным, чтобы пользователь легко решал свои задачи, а бизнес получал прибыль.</p>
+            </div>
+            <div class="essence-item">
+                <h4>Обязанности</h4>
+                <p>Анализ конкурентов, создание прототипов, подбор шрифтов и цветов, отрисовка интерфейсов (UI) и подготовка макетов к верстке.</p>
+            </div>
+        </div>
+    </div>
+
+    <button class="btn" onclick="alert('Вы записаны на бесплатный интенсив!')">Хочу в профессию</button>
+</header>
+
+<!-- 2. СУТЬ ПРОФЕССИИ -->
+<div class="container section-padding">
+    <div class="about-grid">
+        <div class="about-card">
+            <h3>UX (Опыт)</h3>
+            <p>Это чистая логика. Ты проектируешь структуру и путь пользователя так, чтобы любой сайт или приложение были простыми, понятными и удобными.</p>
+        </div>
+        <div class="about-card">
+            <h3>UI (Эстетика)</h3>
+            <p>Это визуальный стиль. Ты подбираешь гармоничные шрифты, цвета, сетки и анимации, которые привлекают внимание и вызывают доверие.</p>
+        </div>
+        <div class="about-card">
+            <h3>Решение задач</h3>
+            <p>Дизайнер не просто «рисует картинки» ради красоты. Он решает конкретные задачи бизнеса и помогает продукту зарабатывать больше.</p>
+        </div>
+    </div>
+</div>
+
+<!-- НОВЫЙ БЛОК: ДОРОЖНАЯ КАРТА ОБУЧЕНИЯ -->
+<div class="container" style="padding-bottom: 90px;">
+    <h2 class="section-title" style="margin-bottom: 20px;">Как освоить это ремесло?</h2>
+    <p style="text-align: center; color: #aaa; max-width: 600px; margin: 0 auto 40px auto;">Пошаговый трек развития от абсолютного новичка до уверенных коммерческих заказов.</p>
+    <div class="roadmap-grid">
+        <div class="roadmap-step">
+            <div class="step-num">01</div>
+            <h3>База и Figma</h3>
+            <p>Изучение интерфейса главного инструмента, работа со слоями, компонентами, адаптивными сетками и базовой типографикой.</p>
+        </div>
+        <div class="roadmap-step">
+            <div class="step-num">02</div>
+            <h3>Погружение в UX</h3>
+            <p>Проектирование пользовательских сценариев. Учимся анализировать конкурентов и собирать удобные логические прототипы сайтов.</p>
+        </div>
+        <div class="roadmap-step">
+            <div class="step-num">03</div>
+            <h3>Кейсы и Портфолио</h3>
+            <p>Создание первых 3-4 сильных проектов. Красивое оформление работ на Behance и подготовка к выходу на рынок фриланса.</p>
+        </div>
+    </div>
+</div>
+
+<!-- 3. ЖЕЛЕЗО И СОФТ -->
+<section class="tech-section">
+    <div class="container">
+        <div class="tech-grid">
+            
+            <div class="tech-box">
+                <h3>Рабочее железо</h3>
+                <ul class="specs-list">
+                    <li><strong>Экран:</strong> IPS-матрица, от 13-15 дюймов (важна точная передача цвета).</li>
+                    <li><strong>Процессор:</strong> Intel Core i5 / AMD Ryzen 5 / Apple M1 и выше.</li>
+                    <li><strong>Память:</strong> Минимум 8 ГБ оперативной памяти (лучше 16 ГБ для тяжелых проектов).</li>
+                    <li><strong>Порог входа:</strong> Подойдет любой современный ноутбук или ПК, 3D-видеокарта на старте не обязательна.</li>
+                </ul>
+            </div>
+
+            <div class="tech-box">
+                <h3>Инструменты (Кликни, чтобы открыть)</h3>
+                <p style="color: #aaa; margin-top: 0; font-size: 1.05rem;">Основной софт, в котором проектируются интерфейсы, создается графика и анимация:</p>
+                <div class="tools-flex">
+                    <a href="https://www.figma.com" target="_blank" class="tool-link">Figma</a>
+                    <a href="https://www.adobe.com/products/photoshop.html" target="_blank" class="tool-link">Adobe Photoshop</a>
+                    <a href="https://www.adobe.com/products/aftereffects.html" target="_blank" class="tool-link">After Effects</a>
+                    <a href="https://www.blender.org" target="_blank" class="tool-link">Blender (3D)</a>
+                    <a href="https://webflow.com" target="_blank" class="tool-link">Webflow</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- 4. ЗАРАБОТОК -->
+<div class="container section-padding">
+    <div class="salary-section">
+        <h2 style="margin-top:0; font-size: 2rem;">Сколько платят за пиксели?</h2>
+        <div class="salary-grid">
+            <div>
+                <p>Junior</p>
+                <span class="price-tag">80 000 ₽</span>
+            </div>
+            <div>
+                <p>Middle</p>
+                <span class="price-tag">180 000 ₽</span>
+            </div>
+            <div>
+                <p>Senior</p>
+                <span class="price-tag">350 000+ ₽</span>
+            </div>
+        </div>
+        
+        <div class="market-insights">
+            <div class="insight-item">
+                <h5>Огромный спрос</h5>
+                <p>Каждый день открываются тысячи новых бизнесов, и каждому первее всего нужен сайт, приложение или визуал для маркетплейсов.</p>
+            </div>
+            <div class="insight-item">
+                <h5>Мобильный тренд</h5>
+                <p>Более 80% людей покупают с телефонов. Умение упаковать сложный сайт в удобный мобильный экран ценится компаниями на вес золота.</p>
+            </div>
+        </div>
+
+        <br><br>
+        <button class="btn" style="background: transparent; border: 2px solid #00cec9; color: #00cec9;" onclick="calculate()">Рассчитать мой потенциал</button>
+    </div>
+</div>
+
+<!-- НОВЫЙ БЛОК: FAQ (ВОПРОСЫ И ОТВЕТЫ) -->
+<div class="container" style="padding-bottom: 90px;">
+    <h2 class="section-title">Ответы на страхи новичков</h2>
+    <div class="faq-container">
+        
+        <div class="faq-item">
+            <div class="faq-question">Нужно ли уметь круто рисовать от руки?</div>
+            <div class="faq-answer">Абсолютно нет. Веб-дизайн — это работа со шрифтами, готовыми геометрическими фигурами, модульными сетками и композицией. Умение рисовать пейзажи здесь никак не пригодится.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Реально ли найти первые заказы без опыта?</div>
+            <div class="faq-answer">Да. В дизайне смотрят не на диплом или стаж, а на твое портфолио (кейсы). Если у тебя есть 3 аккуратных, продуманных учебных проекта, клиент выберет тебя, а не человека со стажем, но со старым стилем.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Сколько времени займет обучение до первых денег?</div>
+            <div class="faq-answer">При должном упорстве (1.5 - 2 часа регулярных занятий в день) уверенную базу в Figma и базовые принципы UX/UI можно освоить за 2–3 месяца, после чего можно брать первые несложные заказы.</div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 5. ВЕЛИКИЕ МАСТЕРА (СТРОГО ТУТ И ВСЕГДА В КОНЦЕ) -->
+<div class="container" style="padding-bottom: 90px;">
+    <h2 class="section-title">На кого ориентироваться?</h2>
+    <div class="expert-grid-layout">
+        
+        <div class="expert-card">
+            <div class="expert-img-container">
+                <img src="https://ideanomics.ru/wp-content/uploads/2014/03/27-1024x754.jpg" alt="Джонатан Айв">
+            </div>
+            <div style="padding: 25px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 1.4rem;">Джонатан Айв</h4>
+                <p style="margin: 0; color: #555; font-size: 1.05rem;">Бывший главный дизайнер Apple. Человек, который превратил минимализм в мировую философию и показал, что простота стоит миллиарды.</p>
+            </div>
+        </div>
+        
+        <div class="expert-card">
+            <div class="expert-img-container">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=2070&auto=format&fit=crop" alt="Стефан Загмайстер">
+            </div>
+            <div style="padding: 25px;">
+                <h4 style="margin: 0 0 10px 0; font-size: 1.4rem;">Стефан Загмайстер</h4>
+                <p style="margin: 0; color: #555; font-size: 1.05rem;">Легенда графического дизайна. Тот, кто превратил коммерческие проекты в высокое визуальное искусство мирового уровня.</p>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- 6. ПОДВАЛ -->
+<footer>
+    <p>Создано для будущих мастеров дизайна &copy; 2026</p>
+</footer>
+
+<script>
+    // Скрипт для работы калькулятора
+    function calculate() {
+        const hours = prompt("Сколько часов в день готов работать?", "4");
+        const rate = 1800; 
+        if(hours) {
+            alert("Работая по " + hours + " ч. в день, ты можешь выйти на " + (hours * rate * 22).toLocaleString() + " ₽ в месяц уже через полгода!");
+        }
+    }
+
+    // Скрипт для работы интерактивного FAQ-аккордеона
+    document.querySelectorAll('.faq-question').forEach(item => {
+        item.addEventListener('click', () => {
+            const parent = item.parentElement;
+            if (parent.classList.contains('active')) {
+                parent.classList.remove('active');
+            } else {
+                document.querySelectorAll('.faq-item').forEach(child => child.classList.remove('active'));
+                parent.classList.add('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
